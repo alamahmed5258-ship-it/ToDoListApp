@@ -1,0 +1,32 @@
+@{
+    ViewData["Title"] = "Create Task";
+}
+
+<div class="t-card t-form">
+    <h2 class="mb-4">Create Task</h2>
+
+    <form asp-controller="TodoItem" asp-action="Create" method="post" enctype="multipart/form-data">
+        <div class="mb-3">
+            <label for="title" class="form-label">Title</label>
+            <input type="text" id="title" name="Title" class="form-control" maxlength="100" required />
+        </div>
+
+        <div class="mb-3">
+            <label for="description" class="form-label">Description</label>
+            <textarea id="description" name="Description" class="form-control" rows="3" maxlength="500"></textarea>
+        </div>
+
+        <div class="mb-3">
+            <label for="deadline" class="form-label">Deadline</label>
+            <input type="datetime-local" id="deadline" name="Deadline" class="form-control" required />
+        </div>
+
+        <div class="mb-3">
+            <label for="file" class="form-label">File</label>
+            <input type="file" id="file" name="file" class="form-control" />
+        </div>
+
+        <button type="submit" class="btn btn-success">Save</button>
+        <a asp-controller="TodoItem" asp-action="Index" class="btn btn-outline-secondary">Back</a>
+    </form>
+</div>

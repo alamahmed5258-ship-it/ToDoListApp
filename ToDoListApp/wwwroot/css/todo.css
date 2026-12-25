@@ -1,0 +1,63 @@
+/* ===== ToDoListApp: غيّر الألوان من هنا والموقع كله يتغير ===== */
+:root {
+    --t-green: #0F5C4A;       /* اللون الأساسي */
+    --t-green-dark: #0A4336;
+    --t-mint: #DDF0E8;
+    --t-sun: #FFC857;         /* لون مميز */
+    --t-ink: #16241F;
+    --t-muted: #5C6B65;
+    --t-line: #DFE7E3;
+    --t-bg: #F2F6F4;
+}
+body { min-height: 100vh; background: var(--t-bg); color: var(--t-ink); font-family: "Plus Jakarta Sans", system-ui, sans-serif; }
+h1, h2 { font-weight: 800; letter-spacing: -.02em; }
+
+/* ---------- Navbar ---------- */
+.t-nav { background: var(--t-green); padding: .8rem 0; }
+.t-nav .navbar-brand { color: #fff; font-weight: 800; }
+.t-nav .navbar-brand i { color: var(--t-sun); margin-right: .4rem; }
+.t-nav .nav-link { color: rgba(255,255,255,.8); font-weight: 600; }
+.t-nav .nav-link:hover { color: #fff; }
+
+/* ---------- Cards ---------- */
+.t-card { background: #fff; border: 1px solid var(--t-line); border-radius: 16px; padding: 1.75rem; }
+.t-form { max-width: 680px; margin: 0 auto; }
+.t-head { display: flex; flex-wrap: wrap; gap: 1rem; justify-content: space-between; align-items: center; margin-bottom: 1.25rem; }
+.t-head h2 { margin: 0; }
+
+/* ---------- Home ---------- */
+.t-hero { background: var(--t-green); color: #fff; border: 0; padding: 5rem 2rem; text-align: center; }
+.t-hero h1 { font-size: clamp(2.2rem, 5vw, 3.4rem); line-height: 1.1; }
+.t-hero p { color: rgba(255,255,255,.85); font-size: 1.1rem; max-width: 30rem; margin-left: auto; margin-right: auto; }
+
+/* ---------- Buttons ---------- */
+.btn { border-radius: 10px; font-weight: 600; }
+.btn-primary, .btn-success { --bs-btn-bg: var(--t-green); --bs-btn-border-color: var(--t-green); --bs-btn-hover-bg: var(--t-green-dark); --bs-btn-hover-border-color: var(--t-green-dark); --bs-btn-active-bg: var(--t-green-dark); }
+.t-btn-sun, .t-btn-sun:hover { background: var(--t-sun); color: var(--t-ink); }
+.t-btn-sun:hover { filter: brightness(.95); }
+.t-btn-soft { background: var(--t-mint); color: var(--t-green-dark); }
+.t-btn-soft:hover { background: #C9E5D9; color: var(--t-green-dark); }
+.t-btn-del { background: #FBE6E4; color: #A32A20; }
+.t-btn-del:hover { background: #A32A20; color: #fff; }
+
+/* ---------- Table ---------- */
+.t-table { margin: 0; vertical-align: middle; }
+.t-table th { color: var(--t-muted); font-size: .85rem; border-bottom-color: var(--t-line); }
+.t-table td { padding-top: .9rem; padding-bottom: .9rem; border-color: var(--t-line); }
+.t-table tr:last-child td { border-bottom: 0; }
+.t-title { font-weight: 700; }
+.t-table .table-danger { --bs-table-bg: #FBE6E4; color: #A32A20; font-weight: 700; }
+
+/* ---------- Forms & pagination ---------- */
+.form-label { font-weight: 600; }
+.form-control { border-radius: 10px; border-color: #C7D3CD; padding: .6rem .85rem; }
+.form-control:focus { border-color: var(--t-green); box-shadow: 0 0 0 .2rem rgba(15,92,74,.18); }
+.t-file { background: var(--t-mint); border-radius: 10px; padding: .75rem 1rem; }
+.t-file a { color: var(--t-green-dark); font-weight: 700; }
+.pagination { --bs-pagination-color: var(--t-green); --bs-pagination-hover-color: var(--t-green-dark); --bs-pagination-active-bg: var(--t-green); --bs-pagination-active-border-color: var(--t-green); --bs-pagination-border-color: var(--t-line); }
+.btn, .t-table td:nth-child(3) { white-space: nowrap; }
+
+/* الفقرات اللي تحت الزرار في الصفحة الرئيسية */
+.t-notes { margin-top: 3rem; }
+.t-hero .t-notes p { max-width: 40rem; font-size: 1rem; margin-bottom: 1rem; }
+.t-notes strong { color: #fff; }

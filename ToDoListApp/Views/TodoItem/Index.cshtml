@@ -1,0 +1,117 @@
+@model IEnumerable<TodoItem>
+@{
+    ViewData["Title"] = "Tasks";
+}
+
+<div class="t-card">
+    <div class="t-head">
+        <h2>Tasks</h2>
+        <a asp-action="Create" class="btn btn-primary"><i class="bi bi-plus-lg me-1"></i>Add New Task</a>
+    </div>
+
+   
+    <form asp-action="Index" method="get" class="d-flex flex-wrap gap-2 mb-3">
+        <input type="date" name="SearchDeadline" value="@ViewBag.SearchDeadline" class="form-control w-auto" aria-label="Deadline date" />
+        <button type="submit" class="btn t-btn-soft">Search</button>
+        @if (ViewBag.SearchDeadline != null)
+        {
+            <a asp-action="Index" class="btn btn-outline-secondary">Reset</a>
+        }
+    </form>
+
+    @if (!Model.Any())
+    {
+        <p class="text-center py-4 mb-0">No tasks found.</p>
+    }
+    else
+    {
+        <div class="table-responsive">
+            <table class="table t-table">
+                <thead>
+                    <tr>
+                        <th>Title</th>
+                        <th>Description</th>
+                        <th>Deadline</th>
+                        <th>File</th>
+                        <th>Actions</th>
+                    </tr>
+                </thead>
+                <tbody>
+                    @foreach (var item in Model)
+                    {
+                        <tr>
+                            <td class="t-title">@item.Title</td>
+                            <td>@item.Description</td>
+
+                           
+                            <td class="@(item.Deadline < DateTime.Now ? "table-danger" : "")">
+                                @item.Deadline.ToString("yyyy-MM-dd HH:mm")
+                            </td>
+
+                            <td>
+                                @if (item.FilePath != null)
+                                {
+                                    <a href="~/files/@item.FilePath" download class="btn t-btn-soft btn-sm"><i class="bi bi-download me-1"></i>Download</a>
+                                }
+                                else
+                                {
+                                    <span class="text-muted">No file</span>
+                                }
+                            </td>
+
+                            <td>
+                                <a asp-action="Edit" asp-route-id="@item.Id" class="btn t-btn-soft btn-sm"><i class="bi bi-pencil me-1"></i>Edit</a>
+                                <form asp-action="Delete" asp-route-id="@item.Id" method="post" class="d-inline delete-form">
+                                    <button type="submit" class="btn t-btn-del btn-sm"><i class="bi bi-trash me-1"></i>Delete</button>
+                                </form>
+                            </td>
+                        </tr>
+                    }
+                </tbody>
+            </table>
+        </div>
+    }
+
+    <!-- Pagination: كل رابط شايل معاه تاريخ البحث -->
+    @if (ViewBag.TotalPages > 1)
+    {
+        <nav aria-label="Tasks pages">
+            <ul class="pagination justify-content-center mt-4 mb-0">
+                <li class="page-item @(ViewBag.CurrentPage <= 1 ? "disabled" : "")">
+                    <a class="page-link" asp-action="Index" asp-route-CurrentPage="@(ViewBag.CurrentPage - 1)" asp-route-SearchDeadline="@ViewBag.SearchDeadline">Previous</a>
+                </li>
+
+                @for (var i = 1; i <= ViewBag.TotalPages; i++)
+                {
+                    <li class="page-item @(i == ViewBag.CurrentPage ? "active" : "")">
+                        <a class="page-link" asp-action="Index" asp-route-CurrentPage="@i" asp-route-SearchDeadline="@ViewBag.SearchDeadline">@i</a>
+                    </li>
+                }
+
+                <li class="page-item @(ViewBag.CurrentPage >= ViewBag.TotalPages ? "disabled" : "")">
+                    <a class="page-link" asp-action="Index" asp-route-CurrentPage="@(ViewBag.CurrentPage + 1)" asp-route-SearchDeadline="@ViewBag.SearchDeadline">Next</a>
+                </li>
+            </ul>
+        </nav>
+    }
+</div>
+
+@section Scripts {
+    <script src="~/lib/sweetalert2/sweetalert2.all.min.js"></script>
+    <script>
+        document.querySelectorAll(".delete-form").forEach(form => {
+            form.addEventListener("submit", async e => {
+                e.preventDefault();                     
+                const result = await Swal.fire({
+                    title: "Are you sure?",
+                    text: "You won't be able to revert this!",
+                    icon: "warning",
+                    showCancelButton: true,
+                    confirmButtonText: "Yes, delete it!",
+                    confirmButtonColor: "#A32A20"
+                });
+                if (result.isConfirmed) form.submit();   
+            });
+        });
+    </script>
+}
